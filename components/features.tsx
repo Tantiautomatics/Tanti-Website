@@ -6,7 +6,6 @@ import { motion } from "framer-motion"
 // Tabs removed in favor of a static 2x2 card grid
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { rememberScroll } from "@/hooks/useScrollRestore"
 import Image from "next/image"
 
 function ModernFeatures() {
@@ -24,12 +23,12 @@ function ModernFeatures() {
     if (feature.title === "ABB F@H" || feature.id === "abb-fh") {
       return "/abb-free-at-home"
     }
-    if (feature.title === "Switching") {
-      return "/switching"
+    if (feature.title === "Controls") {
+      return "/products/controls"
     } else if (feature.title === "Video Door Phone") {
       return "/video-door-phone"
     } else if (feature.title === "IOT") {
-      return "#" // Add path when available
+      return "/legrand-iot"
     }
     return "#"
   }, [])
@@ -46,11 +45,11 @@ function ModernFeatures() {
         "Smart switches and controls",
         "Home entertainment systems",
       ],
-      image: "/ABB%20F%40H.jpeg",
+      image: "/ABB F@H.jpeg",
     },
     {
       id: "commercial",
-      title: "Switching",
+      title: "Controls",
       description:
         "Smart and energy efficient buildings with advanced building management systems and lighting control.",
       benefits: [
@@ -116,13 +115,13 @@ function ModernFeatures() {
     <section id="features" className="py-2 px-4 sm:py-3 md:py-4 relative" style={{ backgroundColor: '#F5F5F0' }}>
       {/* Background elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/10 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-amber-500/10 rounded-full blur-[100px]"></div>
+        <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/5 rounded-full blur-[50px]"></div>
+        <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-amber-500/5 rounded-full blur-[50px]"></div>
       </div>
 
       <div className="container mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -143,34 +142,34 @@ function ModernFeatures() {
               return (
               <motion.div
                 key={feature.id}
-                initial={{ opacity: 0, x: -100, y: 20 }}
+                initial={mounted ? { opacity: 0, x: -50, y: 10 } : { opacity: 1, x: 0, y: 0 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: false, margin: "200px" }}
+                viewport={{ once: true, margin: "100px" }}
                 transition={{ 
-                  duration: 0.6, 
-                  delay: idx * 0.15,
+                  duration: 0.3, 
+                  delay: idx * 0.05,
                   ease: "easeOut"
                 }}
                 className="group relative"
               >
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-lg opacity-60 group-hover:opacity-90 transition-opacity"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-sm opacity-40 group-hover:opacity-60 transition-opacity"></div>
                 <div
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    rememberScroll();
-                    console.log("Feature clicked:", feature.title, feature.id);
-                    // Force redirect to abb-free-at-home for ABB F@H - explicit check
+                    // Use Next.js router for proper browser history support
                     if (feature.id === "abb-fh" || feature.title === "ABB F@H") {
-                      // Use replace to prevent back button issues and ensure correct navigation
-                      router.replace("/abb-free-at-home");
+                      router.push("/abb-free-at-home");
                       return;
                     }
                     // Handle Video Door Phone navigation
                     if (feature.title === "Video Door Phone" || feature.id === "security") {
-                      console.log("Navigating to /video-door-phone");
-                      // Use window.location for guaranteed navigation
-                      window.location.href = "/video-door-phone";
+                      router.push("/video-door-phone");
+                      return;
+                    }
+                    // Handle IOT navigation
+                    if (feature.title === "IOT" || feature.id === "entertainment") {
+                      router.push("/legrand-iot");
                       return;
                     }
                     const path = getFeaturePath(feature);
@@ -178,16 +177,18 @@ function ModernFeatures() {
                       router.push(path);
                     }
                   }}
-                  className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white/90 shadow-lg cursor-pointer block"
+                  className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-lg cursor-pointer block"
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
                       if (feature.id === "abb-fh" || feature.title === "ABB F@H") {
-                        router.replace("/abb-free-at-home");
+                        router.push("/abb-free-at-home");
                       } else if (feature.title === "Video Door Phone" || feature.id === "security") {
-                        window.location.href = "/video-door-phone";
+                        router.push("/video-door-phone");
+                      } else if (feature.title === "IOT" || feature.id === "entertainment") {
+                        router.push("/legrand-iot");
                       } else {
                         const path = getFeaturePath(feature);
                         if (path && path !== "#") {
@@ -203,10 +204,10 @@ function ModernFeatures() {
                       alt={feature.title}
                       fill
                       className="absolute inset-0 h-full w-full object-cover"
-                      priority={absoluteIndex < 2}
-                      loading={absoluteIndex < 2 ? undefined : "lazy"}
+                      priority={absoluteIndex === 0}
+                      loading={absoluteIndex === 0 ? undefined : "lazy"}
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      quality={85}
+                      quality={72}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
@@ -232,34 +233,34 @@ function ModernFeatures() {
               return (
               <motion.div
                 key={feature.id}
-                initial={{ opacity: 0, x: 100, y: 20 }}
+                initial={mounted ? { opacity: 0, x: 50, y: 10 } : { opacity: 1, x: 0, y: 0 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: false, margin: "200px" }}
+                viewport={{ once: true, margin: "100px" }}
                 transition={{ 
-                  duration: 0.6, 
-                  delay: idx * 0.15,
+                  duration: 0.3, 
+                  delay: idx * 0.05,
                   ease: "easeOut"
                 }}
                 className="group relative"
               >
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-lg opacity-60 group-hover:opacity-90 transition-opacity"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-sm opacity-40 group-hover:opacity-60 transition-opacity"></div>
                 <div
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    rememberScroll();
-                    console.log("Feature clicked:", feature.title, feature.id);
-                    // Force redirect to abb-free-at-home for ABB F@H - explicit check
+                    // Use Next.js router for proper browser history support
                     if (feature.id === "abb-fh" || feature.title === "ABB F@H") {
-                      // Use replace to prevent back button issues and ensure correct navigation
-                      router.replace("/abb-free-at-home");
+                      router.push("/abb-free-at-home");
                       return;
                     }
                     // Handle Video Door Phone navigation
                     if (feature.title === "Video Door Phone" || feature.id === "security") {
-                      console.log("Navigating to /video-door-phone");
-                      // Use window.location for guaranteed navigation
-                      window.location.href = "/video-door-phone";
+                      router.push("/video-door-phone");
+                      return;
+                    }
+                    // Handle IOT navigation
+                    if (feature.title === "IOT" || feature.id === "entertainment") {
+                      router.push("/legrand-iot");
                       return;
                     }
                     const path = getFeaturePath(feature);
@@ -267,16 +268,18 @@ function ModernFeatures() {
                       router.push(path);
                     }
                   }}
-                  className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white/90 shadow-lg cursor-pointer block"
+                  className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-lg cursor-pointer block"
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
                       if (feature.id === "abb-fh" || feature.title === "ABB F@H") {
-                        router.replace("/abb-free-at-home");
+                        router.push("/abb-free-at-home");
                       } else if (feature.title === "Video Door Phone" || feature.id === "security") {
-                        window.location.href = "/video-door-phone";
+                        router.push("/video-door-phone");
+                      } else if (feature.title === "IOT" || feature.id === "entertainment") {
+                        router.push("/legrand-iot");
                       } else {
                         const path = getFeaturePath(feature);
                         if (path && path !== "#") {
@@ -292,10 +295,10 @@ function ModernFeatures() {
                       alt={feature.title}
                       fill
                       className="absolute inset-0 h-full w-full object-cover"
-                      priority={absoluteIndex < 2}
-                      loading={absoluteIndex < 2 ? undefined : "lazy"}
+                      priority={false}
+                      loading="lazy"
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      quality={85}
+                      quality={72}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">

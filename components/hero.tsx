@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, memo, useCallback } from "react"
+import React, { useEffect, useRef, memo, useCallback } from "react"
 import Image from "next/image"
 // Tree-shake Framer Motion - only import motion
 import { motion } from "framer-motion"
@@ -11,55 +11,143 @@ import Link from "next/link"
 function ModernHero() {
   const parallaxRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [showVideo, setShowVideo] = React.useState(false)
+  const [hasInteracted, setHasInteracted] = React.useState(false)
 
-  // Memoize mouse move handler to prevent recreation on each render
+  // Throttled mouse move handler for better performance
+  const rafRef = useRef<number | null>(null)
   const handleMouseMove = useCallback((e: MouseEvent) => {
       if (!parallaxRef.current || window.innerWidth < 768) return
+      
+      // Use requestAnimationFrame to throttle updates
+      if (rafRef.current) return
+      
+      rafRef.current = requestAnimationFrame(() => {
+        const { clientX, clientY } = e
+        const { innerWidth, innerHeight } = window
 
-      const { clientX, clientY } = e
-      const { innerWidth, innerHeight } = window
+        const moveX = (clientX - innerWidth / 2) / 50
+        const moveY = (clientY - innerHeight / 2) / 50
 
-      const moveX = (clientX - innerWidth / 2) / 50
-      const moveY = (clientY - innerHeight / 2) / 50
-
-      parallaxRef.current.style.transform = `translate(${moveX}px, ${moveY}px)`
+        if (parallaxRef.current) {
+          parallaxRef.current.style.transform = `translate(${moveX}px, ${moveY}px)`
+        }
+        rafRef.current = null
+      })
   }, [])
 
   useEffect(() => {
     // Only enable parallax effect on desktop devices
-    document.addEventListener("mousemove", handleMouseMove)
-    return () => document.removeEventListener("mousemove", handleMouseMove)
+    document.addEventListener("mousemove", handleMouseMove, { passive: true })
+    return () => {
+      document.removeEventListener("mousemove", handleMouseMove)
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current)
+      }
+    }
   }, [handleMouseMove])
 
   useEffect(() => {
-    // Ensure video plays immediately when component mounts
+    // Video is already preloaded via HTML <link rel="preload"> in layout.tsx
+    // and video element has preload="auto", so it loads automatically
+    // This effect just handles showing the video on user interaction
+
+    // Show video only after user interaction (scroll, click, or touch)
+    const handleInteraction = () => {
+      if (!hasInteracted) {
+        setHasInteracted(true)
+        setShowVideo(true)
+      }
+    }
+
+    // Listen for user interactions - use passive listeners for better performance
+    const options = { once: true, passive: true }
+    window.addEventListener('scroll', handleInteraction, options)
+    window.addEventListener('click', handleInteraction, options)
+    window.addEventListener('touchstart', handleInteraction, options)
+    window.addEventListener('keydown', handleInteraction, options)
+    
+    // Also trigger on mouse move (user is interacting)
+    window.addEventListener('mousemove', handleInteraction, options)
+
+    return () => {
+      window.removeEventListener('scroll', handleInteraction)
+      window.removeEventListener('click', handleInteraction)
+      window.removeEventListener('touchstart', handleInteraction)
+      window.removeEventListener('keydown', handleInteraction)
+      window.removeEventListener('mousemove', handleInteraction)
+    }
+  }, [hasInteracted])
+
+  useEffect(() => {
+    // Load video immediately when component mounts (even if hidden)
     if (videoRef.current) {
-      videoRef.current.load() // Force reload to ensure preload works
-      videoRef.current.play().catch((error) => {
-        // Handle autoplay restrictions (some browsers require user interaction)
-        console.log("Autoplay prevented:", error)
-      })
+      const video = videoRef.current
+      video.load()
     }
   }, [])
 
+  useEffect(() => {
+    // Show and play video when showVideo becomes true
+    if (showVideo && videoRef.current) {
+      const video = videoRef.current
+      
+      // Make video visible
+      video.style.display = 'block'
+      
+      // Play as soon as enough data is buffered
+      const handleCanPlay = () => {
+        if (document.visibilityState === 'visible') {
+          video.play().catch((error) => {
+            // Video autoplay failed, will retry silently
+            // If autoplay fails, retry on user interaction
+            const retryPlay = () => {
+              video.play().catch(() => {})
+            }
+            document.addEventListener('click', retryPlay, { once: true })
+            document.addEventListener('touchstart', retryPlay, { once: true })
+            document.addEventListener('scroll', retryPlay, { once: true })
+          })
+        }
+      }
+      
+      // Try to play immediately
+      if (video.readyState >= 2) {
+        // Video already has enough data
+        handleCanPlay()
+      } else {
+        // Wait for video to load enough data
+        video.addEventListener('canplay', handleCanPlay, { once: true })
+        video.addEventListener('loadeddata', handleCanPlay, { once: true })
+      }
+      
+      // Also try immediate play (works if browser allows)
+      if (document.visibilityState === 'visible') {
+        video.play().catch(() => {
+          // Will retry via canplay event
+        })
+      }
+      
+      return () => {
+        video.removeEventListener('canplay', handleCanPlay)
+        video.removeEventListener('loadeddata', handleCanPlay)
+      }
+    }
+  }, [showVideo])
+
   return (
     <section id="hero-section" className="relative min-h-[100svh] flex items-center overflow-hidden">
-      {/* Background video */}
-      <div className="absolute inset-0 z-0">
+      {/* Background video - always rendered but hidden until user interaction */}
+      <div className={`absolute inset-0 z-0 transition-opacity duration-500 ${showVideo ? 'opacity-100' : 'opacity-0'}`}>
         <video
           ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           className="absolute inset-0 w-full h-full object-cover"
-          onLoadedData={() => {
-            // Ensure video plays once data is loaded
-            if (videoRef.current) {
-              videoRef.current.play().catch(() => {})
-            }
-          }}
+          style={{ display: showVideo ? 'block' : 'none' }}
         >
           <source src="/tanti Main background.mp4" type="video/mp4" />
         </video>
@@ -76,19 +164,19 @@ function ModernHero() {
           {/* Hero content */}
           <div className="flex-1 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-4 sm:mb-6 text-xs sm:text-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-2 bg-white/30 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full mb-4 sm:mb-6 text-xs sm:text-sm"
             >
               <Sparkles className="h-3 w-3 sm:h-4 sm:w-4 text-amber-400" />
               <span className="font-medium text-white">To make people life easy</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.05 }}
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 leading-tight"
             >
               <span className="block text-white">Smart Building</span>
@@ -98,22 +186,22 @@ function ModernHero() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
               className="text-base sm:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 max-w-xl mx-auto"
             >
               for Comfortable Living Spaces. We offer a comprehensive range of solutions to enhance your home automation experience.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.15 }}
               className="flex flex-col max-w-[80%] mx-auto sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-12"
             >
               <Link href="/contact" prefetch={true}>
-                <Button className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white border-0 h-10 sm:h-12 px-6 sm:px-8 text-sm sm:text-base">
+                <Button className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white border-0 min-h-[44px] h-11 sm:h-12 px-6 sm:px-8 text-sm sm:text-base">
                   Contact Us Today
                   <ArrowRight className="ml-2 h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 </Button>
@@ -122,14 +210,14 @@ function ModernHero() {
 
             {/* Solution Cards - Elementor icon box structure */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3, delay: 0.2 }}
               className="flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 mt-6 sm:mt-8"
             >
               {/* LMS Card */}
               <div className="elementor-icon-box-wrapper flex items-center gap-3">
-                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/30 to-white/10 backdrop-blur-md border border-white/40 flex items-center justify-center flex-shrink-0">
+                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/40 to-white/20 border border-white/50 flex items-center justify-center flex-shrink-0">
                   <span className="elementor-icon">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {/* Complex wireframe geometric shape - dodecahedron-like */}
@@ -156,7 +244,7 @@ function ModernHero() {
 
               {/* BMS Card */}
               <div className="elementor-icon-box-wrapper flex items-center gap-3">
-                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/30 to-white/10 backdrop-blur-md border border-white/40 flex items-center justify-center flex-shrink-0">
+                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/40 to-white/20 border border-white/50 flex items-center justify-center flex-shrink-0">
                   <span className="elementor-icon">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {/* Complex wireframe architectural shape */}
@@ -180,7 +268,7 @@ function ModernHero() {
 
               {/* EMS Card */}
               <div className="elementor-icon-box-wrapper flex items-center gap-3">
-                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/30 to-white/10 backdrop-blur-md border border-white/40 flex items-center justify-center flex-shrink-0">
+                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/40 to-white/20 border border-white/50 flex items-center justify-center flex-shrink-0">
                   <span className="elementor-icon">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {/* Complex wireframe layered geometric shape */}
@@ -207,7 +295,7 @@ function ModernHero() {
 
               {/* Residential Solution Card */}
               <div className="elementor-icon-box-wrapper flex items-center gap-3">
-                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/30 to-white/10 backdrop-blur-md border border-white/40 flex items-center justify-center flex-shrink-0">
+                <div className="elementor-icon-box-icon w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-white/40 to-white/20 border border-white/50 flex items-center justify-center flex-shrink-0">
                   <span className="elementor-icon">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       {/* Complex wireframe stacked blocks */}

@@ -40,7 +40,8 @@ export default function ModernFooter() {
                   alt="Tanti Automatics Pvt. Ltd."
                   fill
                   className="object-contain"
-                  priority
+                  loading="lazy"
+                  quality={72}
                   sizes="160px"
                 />
               </span>
@@ -49,22 +50,22 @@ export default function ModernFooter() {
           </div>
 
           {/* Center: Connect with us */}
-          <div className="text-center">
-            <h3 className="text-2xl font-semibold text-gray-900">Connect With Us</h3>
-            <div className="mt-3 space-y-1 text-gray-700">
-              <p>Tel: +91 962 022 0491 | +91 960 645 7175</p>
-              <p>
+          <div className="text-center min-w-0">
+            <h3 className="text-xl sm:text-2xl font-semibold text-gray-900">Connect With Us</h3>
+            <div className="mt-3 space-y-1 text-gray-700 text-sm sm:text-base">
+              <p className="break-words">Tel: +91 962 022 0491 | +91 960 645 7175</p>
+              <p className="break-words">
                 Email:{" "}
-                <a className="text-blue-600 hover:underline" href="mailto:mail@tanti.co">
+                <a className="text-blue-600 hover:underline break-all" href="mailto:mail@tanti.co">
                   mail@tanti.co
                 </a>{" "}
                 |{" "}
-                <a className="text-blue-600 hover:underline" href="mailto:projects@tanti.co">
+                <a className="text-blue-600 hover:underline break-all" href="mailto:projects@tanti.co">
                   projects@tanti.co
                 </a>
               </p>
             </div>
-            <div className="mt-4 flex items-center justify-center gap-3">
+            <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
               <a
                 aria-label="Facebook"
                 href="https://www.facebook.com/Tantiautomation/"
@@ -86,7 +87,7 @@ export default function ModernFooter() {
                 href="https://www.youtube.com/@tantiautomaticspvtltd6286"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 w-10 grid place-items-center rounded-md border border-gray-300 text-gray-600 hover:text-red-600 hover:border-red-600 transition-colors"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] grid place-items-center rounded-md border border-gray-300 text-gray-600 hover:text-red-600 hover:border-red-600 transition-colors flex-shrink-0"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -118,7 +119,7 @@ export default function ModernFooter() {
                 href="https://www.linkedin.com/company/3780956/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 w-10 grid place-items-center rounded-md border border-gray-300 text-gray-600 hover:text-blue-700 hover:border-blue-700 transition-colors"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] grid place-items-center rounded-md border border-gray-300 text-gray-600 hover:text-blue-700 hover:border-blue-700 transition-colors flex-shrink-0"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -139,7 +140,7 @@ export default function ModernFooter() {
                 About
               </Link>
               <span className="text-gray-400">|</span>
-              <Link href="/abb-free-at-home" prefetch={true} className="hover:underline">
+              <Link href="/products/controls" prefetch={true} className="hover:underline">
                 Products
               </Link>
               <span className="text-gray-400">|</span>

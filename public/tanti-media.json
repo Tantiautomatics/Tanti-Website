@@ -1,0 +1,864 @@
+﻿{
+    "items":  [
+                  {
+                      "path":  "/tanti/clientspeak1.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/commercial.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/home entertainment.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Mask Group 4.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential image.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/security.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/tanti vid.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_10.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_11.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_12.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_13.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_14.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_15.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_8.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_9.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/ABB_AIC/ABB_AIC_Cover_Header.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony-5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_video1.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_video2.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Colony_video3.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Dollars_Colony/Anil_Dollars_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Colony-5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Colony_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Colony_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Colony_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Colony_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Anil_Haridas/Anil_Dollars_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_video_1.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_video_2.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_video_3.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_video_4.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_video_5.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Ashwath_Ram/Ashwath_Ram_video_6.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_1.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_2.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_3.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_4.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_5.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_6.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Fuzail/Fuzail_video_7.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_10.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_11.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_12.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_13.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_14.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_15.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_16.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_17.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_18.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_20.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_8.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_9.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Javaji/Javaji_cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_8.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_9.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/King_Meawdos_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/Resize-Mask-Group-100.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/Resize-Mask-Group-77.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/Resize-Mask-Group-88.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/Resize-Mask-Group-89.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/King_Meadows/Resize-Mask-Group-90.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj-9.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_8.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_video_1.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_video_2.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Nagraj/Nagraj_video_3.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Others/Others_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Others/Others_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Others/Others_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Others/Others_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Others/Others_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Others/Others_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_10.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_11.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_8.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_9.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Rai/Rai_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Raj_Kiran/Raj_Kiran_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Raj_Kiran/Raj_Kiran_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Raj_Kiran/Raj_Kiran_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Raj_Kiran/Raj_Kiran_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Raj_Kiran/Raj_Kiran_video_1.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_Lad_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_lad_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_Lad_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_Lad_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_Lad_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_Lad_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_lad_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_lad_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranganath_lad/Ranganath_lad_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_10.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_11.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_4.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_5.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_6.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_7.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_8.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_9.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Ranjanna/Ranjanna_video_1.mp4",
+                      "type":  "video"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_1.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_2.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_3.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_4.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_5.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_icon_1.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_icon_2.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_icon_3.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/diming_icon_4.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_1.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_2.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_3.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_4.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_5.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_icon_1.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_icon_2.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_icon_3.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/retro_icon_4.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_1.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_2.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_3.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_4.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_icon_1.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_icon_2.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_icon_3.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/rgb_icon_4.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_1.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_2.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_3.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_4.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_5.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_icon_1.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_icon_2.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_icon_3.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/switching_icon_4.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/time_1.png",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/time_icon_1.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/time_icon_2.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/time_icon_3.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/residential/time_icon_4.svg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Shivakumar/Shivakumar_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Shivakumar/Shivakumar_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Shivakumar/Shivakumar_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Shivakumar/Shivakumar_Cover_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Venkatkrishna/Venkatkrishna_1.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Venkatkrishna/Venkatkrishna_2.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Venkatkrishna/Venkatkrishna_3.webp",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Venkatkrishna/Venkatkrishna_Cover.jpg",
+                      "type":  "image"
+                  },
+                  {
+                      "path":  "/tanti/Venkatkrishna/Venkatkrishna_Cover_1.webp",
+                      "type":  "image"
+                  }
+              ]
+}

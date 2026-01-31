@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils"
 
 // Static navigation configuration - ensures deterministic rendering
 // DO NOT MODIFY - This array must remain constant to prevent hydration errors
-// Version: 2.0 - Fixed hydration error by ensuring /abb-free-at-home href (2025-01-09)
+// Version: 3.0 - Updated Products link to /products/controls (2025-01-17)
 const NAV_LINKS = [
-  { href: "/abb-free-at-home", label: "Products" },
+  { href: "/products/controls", label: "Products" },
   { href: "/solutions", label: "Solutions" },
   { href: "/company", label: "Company" },
   { href: "/contact", label: "Support" },
@@ -45,7 +45,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
             href={link.href}
             prefetch={true}
             onClick={onClose}
-            className="py-2 px-2 border-b border-white/10 hover:bg-white/5 rounded-md transition-colors active:bg-white/10 text-blue-400"
+            className="py-3 px-4 min-h-[44px] flex items-center border-b border-white/10 hover:bg-white/5 rounded-md transition-colors active:bg-white/10 text-blue-400 text-base"
           >
             {link.label}
           </Link>
@@ -56,7 +56,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
             key={link.href}
             href={link.href}
             onClick={onClose}
-            className="py-2 px-2 border-b border-white/10 hover:bg-white/5 rounded-md transition-colors active:bg-white/10 text-blue-400"
+            className="py-3 px-4 min-h-[44px] flex items-center border-b border-white/10 hover:bg-white/5 rounded-md transition-colors active:bg-white/10 text-blue-400 text-base"
           >
             {link.label}
           </Link>
@@ -65,12 +65,12 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <div className="flex flex-col gap-2 pt-3">
           <Button
             variant="outline"
-            className="border-white/20 text-white hover:bg-white/10 h-10 active:bg-white/20"
+            className="border-white/20 text-white hover:bg-white/10 min-h-[44px] active:bg-white/20"
           >
             Log in
           </Button>
           <Button
-            className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white border-0 h-10 shadow-lg shadow-cyan-500/20 active:opacity-90"
+            className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white border-0 min-h-[44px] shadow-lg shadow-cyan-500/20 active:opacity-90"
           >
             Get Started
           </Button>

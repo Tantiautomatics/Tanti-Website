@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/hero";
 import ErrorBoundary from "@/components/error-boundary";
 import HowItWorks from "@/components/how-it-works";
+
+// Note: Cannot use static generation with "use client" - keeping as client component for interactivity
 
 // Lazy load components with proper error handling - optimized for faster loading
 // Preload these components earlier by starting import immediately
@@ -23,10 +25,13 @@ const Integrations = dynamic(() => import("@/components/integrations"), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse rounded-lg" />
 });
 
+// Note: dynamic = 'force-static' conflicts with "use client", so we'll use revalidate instead
+// Remove the export const dynamic line above since this is a client component
+
 // Preload component chunks after initial render - moved to useEffect to prevent hydration issues
 
-// Optimized LazyLoad wrapper component - loads content much earlier
-function LazyLoad({ children }: { children: React.ReactNode }) {
+// Optimized LazyLoad wrapper component - reduced overhead
+const LazyLoad = React.memo(function LazyLoad({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const observerRef = useRef<IntersectionObserver | null>(null);
@@ -48,7 +53,7 @@ function LazyLoad({ children }: { children: React.ReactNode }) {
         }
       },
       { 
-        rootMargin: "800px", // Start loading 800px before element is visible for instant appearance
+        rootMargin: "200px", // Further reduced for faster initial render
         threshold: 0.01 
       }
     );
@@ -66,40 +71,13 @@ function LazyLoad({ children }: { children: React.ReactNode }) {
   }, [inView]);
 
   return <div ref={ref} style={{ minHeight: inView ? 'auto' : '200px' }}>{inView ? children : null}</div>;
-}
+});
 
 export default function Home() {
-  // Preload API data and component chunks after mount to prevent hydration issues
-  useEffect(() => {
-    // Prefetch API data in the background
-    fetch("/api/tanti-media", { 
-      method: 'GET',
-      cache: 'force-cache',
-      priority: 'low' // Low priority to not block critical resources
-    }).catch(() => {}) // Silently fail if not needed
-
-    // Preload component chunks using requestIdleCallback
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(() => {
-        Promise.all([
-          import("@/components/features"),
-          import("@/components/testimonials"),
-          import("@/components/integrations")
-        ]).catch(() => {});
-      }, { timeout: 100 });
-    } else {
-      setTimeout(() => {
-        Promise.all([
-          import("@/components/features"),
-          import("@/components/testimonials"),
-          import("@/components/integrations")
-        ]).catch(() => {});
-      }, 100);
-    }
-  }, [])
+  // Removed preloading - let dynamic imports handle loading naturally to reduce initial load
 
   return (
-    <div className="min-h-screen px-0 sm:px-4 text-black" style={{ backgroundColor: '#F5F5F0' }}>
+    <div className="min-h-screen px-3 sm:px-4 text-black w-full max-w-full overflow-x-hidden" style={{ backgroundColor: '#F5F5F0' }}>
       <Hero />
       <ErrorBoundary>
         <HowItWorks />

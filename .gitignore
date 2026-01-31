@@ -25,3 +25,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# deployment / hosting packages (regenerate with npm run build + create-4-5th-hosting.ps1)
+*.zip
+/4-5th hosting/
+/automation/
+/godaddy-deploy-ready/
+/mid-hosting/
+/one more step/
+/smart build/
+/tantiiiiiii/
+/trial hosting/
+/updated-hosting/
+/web host/
+/Tanti - make people life easy/
+/3-4th web/

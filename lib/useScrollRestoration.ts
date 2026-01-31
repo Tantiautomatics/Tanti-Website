@@ -202,21 +202,27 @@ export function useScrollRestoration(options: UseScrollRestorationOptions = {}):
     const currentKey = getCurrentRouteKey();
     const prevKey = lastPathRef.current;
     
-    // Check if this is a back/forward navigation
+    // Check if this is a back/forward navigation using multiple methods
     const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const navType = nav?.type;
     const isPopState = navType === "back_forward" || isPopStateRef.current;
-    isPopStateRef.current = false;
     
     // Detect if this is back navigation by checking navigation history
     const navHistory = navigationHistoryRef.current;
     const isBackNav = navHistory.length > 1 && navHistory[navHistory.length - 2] === currentKey;
     
-    // If path changed, save previous position
+    // If path changed, save previous position BEFORE navigation completes
     if (prevKey && prevKey !== currentKey) {
+      // Save scroll position immediately (don't wait for debounce)
       const prevY = window.scrollY || window.pageYOffset || 0;
       if (prevY > 0) {
+        // Save immediately without debounce when navigating away
         saveScrollPosition(prevKey, prevY);
+        // Clear any pending debounced save
+        if (debounceTimerRef.current) {
+          clearTimeout(debounceTimerRef.current);
+          debounceTimerRef.current = null;
+        }
       }
       
       // Update navigation history
@@ -238,23 +244,36 @@ export function useScrollRestoration(options: UseScrollRestorationOptions = {}):
       navHistory.push(currentKey);
     }
     
+    // Reset popstate flag after checking
+    isPopStateRef.current = false;
+    
     // Update last path
     lastPathRef.current = currentKey;
     
     // Restore scroll position
     if (isPopState || isBackNav) {
       // Back/forward navigation - restore saved position
-      // Use multiple delays to ensure DOM is ready
+      // Use multiple delays to ensure DOM is ready and content is loaded
       requestAnimationFrame(() => {
+        restoreScroll(true);
+        
+        // Additional restore attempts for dynamic content
         setTimeout(() => {
           restoreScroll(true);
-        }, 0);
+        }, 50);
+        
+        setTimeout(() => {
+          restoreScroll(true);
+        }, 150);
       });
     } else {
-      // Normal forward navigation - start at top
-      requestAnimationFrame(() => {
-        restoreScroll(false);
-      });
+      // Normal forward navigation - only scroll to top if not restoring
+      // Don't interfere with browser's natural scroll behavior
+      if (!isRestoringRef.current) {
+        requestAnimationFrame(() => {
+          restoreScroll(false);
+        });
+      }
     }
     
     // Save scroll position on scroll (throttled)
@@ -288,28 +307,44 @@ export function useScrollRestoration(options: UseScrollRestorationOptions = {}):
       }
     };
     
-    // Handle popstate (back/forward navigation)
-    const onPopState = () => {
+    // Handle popstate (back/forward navigation) - triggered by window.history.back() or browser back button
+    const onPopState = (event: PopStateEvent) => {
       isPopStateRef.current = true;
+      
+      // Save current position immediately before navigation
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      if (currentY > 0 && lastPathRef.current) {
+        // Save immediately without debounce
+        saveScrollPosition(lastPathRef.current, currentY);
+        // Clear any pending debounced save
+        if (debounceTimerRef.current) {
+          clearTimeout(debounceTimerRef.current);
+          debounceTimerRef.current = null;
+        }
+      }
+      
       // Use window.location directly as Next.js router might not have updated yet
+      // This ensures we get the correct path after window.history.back() is called
       const newPath = window.location.pathname;
       const newSearch = window.location.search;
       const newKey = getStorageKey(newPath, newSearch);
       
-      if (newKey !== lastPathRef.current) {
-        // Save current position before navigation
-        const currentY = window.scrollY || window.pageYOffset || 0;
-        if (currentY > 0 && lastPathRef.current) {
-          saveScrollPosition(lastPathRef.current, currentY);
-        }
+      // Update last path immediately
+      lastPathRef.current = newKey;
+      
+      // Restore for new route after DOM is ready
+      // Multiple attempts to handle dynamic content loading
+      requestAnimationFrame(() => {
+        restoreScroll(true, newKey);
         
-        lastPathRef.current = newKey;
-        
-        // Restore for new route after a short delay to ensure DOM is ready
         setTimeout(() => {
           restoreScroll(true, newKey);
         }, 50);
-      }
+        
+        setTimeout(() => {
+          restoreScroll(true, newKey);
+        }, 150);
+      });
     };
     
     // Handle pushState/replaceState (Next.js router navigation)
@@ -317,17 +352,24 @@ export function useScrollRestoration(options: UseScrollRestorationOptions = {}):
     const originalReplaceState = history.replaceState;
     
     history.pushState = function (...args) {
-      // Save current position before navigation
-      saveScroll();
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-        debounceTimerRef.current = null;
+      // Save current position immediately before navigation (forward navigation)
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      if (currentY > 0 && lastPathRef.current) {
+        // Save immediately without debounce when navigating forward
+        saveScrollPosition(lastPathRef.current, currentY);
+        // Clear any pending debounced save
+        if (debounceTimerRef.current) {
+          clearTimeout(debounceTimerRef.current);
+          debounceTimerRef.current = null;
+        }
       }
       
       originalPushState.apply(history, args);
     };
     
     history.replaceState = function (...args) {
+      // ReplaceState usually doesn't change scroll position, but save just in case
+      saveScroll();
       originalReplaceState.apply(history, args);
     };
     

@@ -78,7 +78,7 @@ export default function SocialProof() {
         <motion.div
           className="flex flex-wrap justify-center items-center gap-x-6 gap-y-4 sm:gap-x-8 md:gap-x-12 mb-12 sm:mb-16"
           variants={containerVariants}
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           aria-label="Companies using our platform"
@@ -107,7 +107,7 @@ export default function SocialProof() {
         <motion.div
           className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 auto-rows-fr"
           variants={containerVariants}
-          initial="hidden"
+          initial="visible"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           aria-label="Key platform statistics"

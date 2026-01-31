@@ -118,12 +118,18 @@ If deploying to Vercel/Netlify but using GoDaddy domain:
 
 ## Current Changes to Deploy
 
-The following fixes have been made and need to be deployed:
+The following fixes and features have been made and need to be deployed:
 
-1. ✅ Fixed hydration error in `components/header/Logo.tsx` (removed `fetchPriority`)
-2. ✅ Fixed `index is not defined` error in `components/features.tsx` (using `absoluteIndex`)
-3. ✅ Optimized image loading with proper `priority` and `loading` attributes
-4. ✅ Performance optimizations in `next.config.js`
+1. ✅ Fixed hydration errors (footer, header, navigation)
+2. ✅ Fixed manifest file errors (500 errors)
+3. ✅ Fixed placeholder image 400 errors
+4. ✅ Added Video Door Phone page (`/video-door-phone`)
+5. ✅ Updated ABB Free@Home page with new content and images
+6. ✅ Fixed navigation routing (Video Door Phone, ABB F@H)
+7. ✅ Removed `/residential` page and added redirects
+8. ✅ Performance optimizations and cache management
+9. ✅ Fixed all TypeScript and linting errors
+10. ✅ Updated testimonials with proper image handling
 
 ## Quick Deploy Commands
 

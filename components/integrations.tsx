@@ -7,23 +7,23 @@ import { Button } from "@/components/ui/button"
 export default function Integrations() {
   const stories = [
     {
-      title: "ABB AIC",
+      title: "BIAL",
       location: "Bengaluru",
-      image: "/AIC_building-1.jpg",
-      useNative: true,
-      description: "Complete KNX automation system for luxury residential project"
+      image: "/bng airport.jpg",
+      useNative: false,
+      description: "Comprehensive building automation and MEP systems for airport infrastructure"
     },
     {
-      title: "Javaji",
-      location: "Mysore", 
-      image: "/tanti/Javaji/Javaji_cover.jpg",
-      description: "Smart home automation with advanced switching solutions"
+      title: "Disha AIC",
+      location: "Bangaluru", 
+      image: "/dishaaaaa.png",
+      description: "Smart home automation with advanced switching solutions for residential complex"
     },
     {
-      title: "Shivakumar",
-      location: "Tumkur",
-      image: "/tanti/Shivakumar/Shivakumar_Cover.jpg", 
-      description: "Video door phone and security system installation"
+      title: "Regenta Mysore",
+      location: "Mysore",
+      image: "/rege.jpg", 
+      description: "Complete hotel automation including video door phone and security systems"
     }
   ]
 
@@ -31,13 +31,13 @@ export default function Integrations() {
     <section className="py-12 sm:py-16 relative" style={{ backgroundColor: '#F5F5F0' }}>
       {/* Background elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-blue-500/10 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-amber-500/10 rounded-full blur-[100px]"></div>
+        <div className="absolute top-0 left-0 w-1/3 h-1/3 bg-blue-500/5 rounded-full blur-[50px]"></div>
+        <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-amber-500/5 rounded-full blur-[50px]"></div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -56,35 +56,22 @@ export default function Integrations() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group relative transform transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02]"
+              transition={{ duration: 0.3, delay: index * 0.05 }}
+              className="group relative transform transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01]"
             >
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl blur-sm opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative overflow-hidden rounded-xl bg-white/90 border border-gray-200 backdrop-blur-sm shadow-lg group-hover:shadow-xl h-full flex flex-col">
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-xl blur-sm opacity-50 group-hover:opacity-70 transition-opacity duration-200"></div>
+              <div className="relative overflow-hidden rounded-xl bg-white border border-gray-200 shadow-lg group-hover:shadow-xl h-full flex flex-col">
                 <div className="aspect-[4/3] relative overflow-hidden">
-                  { (story as any).useNative ? (
-                    <Image
-                      src={"/AIC_building-1.jpg"}
-                      alt={story.title}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      priority={index < 3}
-                      loading={index < 3 ? undefined : "lazy"}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      quality={85}
-                    />
-                  ) : (
-                    <Image
-                      src={story.image}
-                      alt={story.title}
-                      fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                      priority={index < 3}
-                      loading={index < 3 ? undefined : "lazy"}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      quality={85}
-                    />
-                  )}
+                  <Image
+                    src={story.image}
+                    alt={story.title}
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    priority={index === 0}
+                    loading={index === 0 ? undefined : "lazy"}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+                    quality={72}
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 </div>
                 
@@ -99,10 +86,10 @@ export default function Integrations() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ duration: 0.3, delay: 0.15 }}
           className="text-center mt-8 sm:mt-12"
         >
           <Button className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white border-0">

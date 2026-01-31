@@ -70,22 +70,24 @@ function ModernHeader() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 h-[60px] flex items-center",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-200 h-[60px] flex items-center",
         "bg-white shadow-lg shadow-gray-200 border-b border-gray-200"
       )}
     >
-      <div className="container mx-auto px-4 flex items-center justify-between">
-        {/* Logo */}
-        <Logo />
+      <div className="container mx-auto px-3 sm:px-4 flex items-center justify-between gap-2 min-w-0">
+        {/* Logo - shrink on small screens */}
+        <div className="min-w-0 flex-shrink-0">
+          <Logo />
+        </div>
 
         {/* Desktop Navigation */}
         <DesktopNav />
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button - 44px min touch target for accessibility */}
         <Button 
           variant="ghost" 
           size="icon" 
-          className="md:hidden text-black focus-visible:ring-2 focus-visible:ring-amber-500/70 h-9 w-9" 
+          className="md:hidden text-black focus-visible:ring-2 focus-visible:ring-amber-500/70 h-11 w-11 min-h-[44px] min-w-[44px] flex-shrink-0" 
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}

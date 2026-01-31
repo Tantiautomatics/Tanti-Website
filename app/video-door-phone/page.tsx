@@ -125,7 +125,7 @@ export default function VideoDoorPhonePage() {
             className="object-cover"
             priority
             sizes="100vw"
-            quality={90}
+            quality={72}
           />
         </div>
         {/* Subtle dark overlay for text readability */}
@@ -206,6 +206,29 @@ export default function VideoDoorPhonePage() {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Why ABB-Welcome IP?
             </h2>
+          </motion.div>
+
+          {/* Welcome Image */}
+          <motion.div
+            initial="visible"
+            whileInView={mounted ? "visible" : "visible"}
+            variants={fadeIn}
+            viewport={{ once: true }}
+            className="mb-12 flex justify-center"
+          >
+            <div className="relative w-full max-w-5xl rounded-lg overflow-hidden shadow-xl bg-gray-100">
+              <div className="relative w-full h-auto min-h-[400px] md:min-h-[500px] lg:min-h-[600px]">
+                <Image
+                  src="/welcome.jpeg"
+                  alt="ABB-Welcome IP video door entry system overview"
+                  width={1200}
+                  height={800}
+                  className="w-full h-auto object-contain"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 90vw, 800px"
+                quality={72}
+                />
+              </div>
+            </div>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8">
@@ -322,6 +345,8 @@ export default function VideoDoorPhonePage() {
                       alt="ABB-Welcome IP indoor touch panel"
                       fill
                       className="object-cover"
+                      loading="lazy"
+                      quality={72}
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   </div>
@@ -386,6 +411,8 @@ export default function VideoDoorPhonePage() {
                       alt="ABB-Welcome IP mobile app interface"
                       fill
                       className="object-cover"
+                      loading="lazy"
+                      quality={72}
                       sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   </div>

@@ -1,11 +1,11 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import React, { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, CheckCircle, Home, Zap, Shield, Phone, Building2, Wifi, Lock, Smartphone, Rocket, DollarSign, Plug } from "lucide-react"
+import { ArrowRight, CheckCircle, Home, Zap, Shield, Phone, Building2, Wifi, Lock, Smartphone, Rocket, DollarSign, Plug, Lightbulb, Blinds, Music, Video, Palette } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -16,25 +16,27 @@ export default function ABBFreeAtHomePage() {
     setMounted(true)
   }, [])
 
-  // Animation variants - use consistent initial state to prevent hydration errors
+  // Animation variants - optimized for performance with reduced motion support
+  const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  
   const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } }
+    hidden: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 },
+    visible: prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } }
   }
 
   const slideInLeft = {
-    hidden: { opacity: 0, x: -48 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+    hidden: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: -24 },
+    visible: prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
   }
 
   const slideInRight = {
-    hidden: { opacity: 0, x: 48 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+    hidden: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 24 },
+    visible: prefersReducedMotion ? { opacity: 1 } : { opacity: 1, x: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
   }
 
   const fadeIn = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+    hidden: prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 },
+    visible: prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
   }
 
   const freeAtHomeFeatures = [
@@ -124,7 +126,10 @@ export default function ABBFreeAtHomePage() {
             className="object-cover"
             priority
             sizes="100vw"
-            quality={90}
+            quality={72}
+            loading="eager"
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
           />
         </div>
         {/* Subtle dark overlay for text readability */}
@@ -176,7 +181,7 @@ export default function ABBFreeAtHomePage() {
             viewport={{ once: true }}
             className="text-center space-y-6"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-blue-600 mb-6">
               We Don&apos;t Push Technology Blindly
             </h2>
             <p className="text-lg md:text-xl text-gray-700 leading-relaxed">
@@ -197,79 +202,8 @@ export default function ABBFreeAtHomePage() {
         </div>
       </section>
 
-      {/* Wireless Solution Section */}
+      {/* Integrations & Ecosystem Section */}
       <section className="py-20 px-4 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              variants={slideInLeft}
-              initial="visible"
-              whileInView={mounted ? "visible" : "visible"}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <div className="relative rounded-lg overflow-hidden shadow-2xl">
-                <Image
-                  src="/lights---philips-smaller.png"
-                  alt="Wireless smart home solution interface"
-                  width={600}
-                  height={400}
-                  className="w-full h-auto object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                  <p className="text-white text-sm font-medium">Wireless smart home switches and app control</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={slideInRight}
-              initial="visible"
-              whileInView={mounted ? "visible" : "visible"}
-              viewport={{ once: true }}
-              className="space-y-6"
-            >
-              <div>
-                <Badge className="mb-4 bg-blue-100 text-blue-700 border-blue-200">
-                  <Zap className="w-4 h-4 mr-2" />
-                  Wireless Solution
-                </Badge>
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                  Perfect for Apartments & Villas
-                </h2>
-                <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                  Elegant control of lighting, blinds, climate, and scenes with faster deployment and excellent value.
-                </p>
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                {freeAtHomeFeatures.map((feature, index) => {
-                  const IconComponent = feature.icon
-                  return (
-                    <Card key={index} className="border-gray-200 hover:shadow-md transition-shadow">
-                      <CardContent className="p-4">
-                        <div className="flex items-start gap-3">
-                          <div className="mt-1">
-                            <IconComponent className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <div>
-                            <h3 className="font-semibold text-gray-900 mb-1">{feature.title}</h3>
-                            <p className="text-sm text-gray-600">{feature.description}</p>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  )
-                })}
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Comparison Section */}
-      <section id="comparison" className="py-20 px-4 bg-gray-50">
         <div className="container mx-auto max-w-6xl">
           <motion.div
             initial="visible"
@@ -278,11 +212,11 @@ export default function ABBFreeAtHomePage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              ABB Free@Home Solutions
+            <h2 className="text-3xl md:text-4xl font-bold text-blue-600 mb-4">
+              Integrations & Ecosystem
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Wired vs Wireless Solutions - We help you choose what fits your needs
+              ABB Free@home® seamlessly integrates with leading smart home brands and platforms
             </p>
           </motion.div>
 
@@ -291,123 +225,93 @@ export default function ABBFreeAtHomePage() {
             whileInView={mounted ? "visible" : "visible"}
             variants={fadeIn}
             viewport={{ once: true }}
-            className="mb-12"
+            className="flex justify-center"
           >
-            <div className="relative rounded-lg overflow-hidden shadow-2xl">
-              <Image
-                src="/features-and-applications.png"
-                alt="Comparison between KNX and ABB Free@home smart home systems"
-                width={1200}
-                height={600}
-                className="w-full h-auto object-cover"
-                sizes="(max-width: 768px) 100vw, 90vw"
-              />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
-                <p className="text-white text-sm font-medium">Choosing the right smart home system: Wired vs Wireless Solutions</p>
+            <div className="relative w-full max-w-6xl rounded-lg overflow-hidden shadow-xl bg-gray-50">
+              <div className="relative w-full h-auto">
+                <Image
+                  src="/abb f@hhhh).png"
+                  alt="ABB Free@home integrations and ecosystem diagram"
+                  width={1200}
+                  height={800}
+                  className="w-full h-auto object-contain"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 90vw, 80vw"
+                  quality={72}
+                />
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Wireless Solution Card */}
-            <motion.div
-              variants={cardVariants}
-              initial="visible"
-              whileInView={mounted ? "visible" : "visible"}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full border-2 border-blue-200 hover:shadow-lg transition-shadow">
-                <CardHeader className="bg-blue-50">
-                  <CardTitle className="text-2xl flex items-center gap-2">
-                    <Zap className="w-6 h-6 text-blue-600" />
-                    Wireless Solution
-                  </CardTitle>
-                  <CardDescription className="text-base">
-                    Ideal for apartments and villas
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <ul className="space-y-3">
-                    {comparisonPoints.map((point, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <span className="font-semibold text-gray-900">{point.aspect}:</span>
-                          <span className="text-gray-700 ml-2">{point.freeAtHome}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Wired Solution Card */}
-            <motion.div
-              variants={cardVariants}
-              initial="visible"
-              whileInView={mounted ? "visible" : "visible"}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              <Card className="h-full border-2 border-blue-200 hover:shadow-lg transition-shadow">
-                <CardHeader className="bg-blue-50">
-                  <CardTitle className="text-2xl flex items-center gap-2">
-                    <Building2 className="w-6 h-6 text-blue-600" />
-                    Wired Solution
-                  </CardTitle>
-                  <CardDescription className="text-base">
-                    Best for large villas and complex projects
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <ul className="space-y-3">
-                    {comparisonPoints.map((point, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <CheckCircle className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <div>
-                          <span className="font-semibold text-gray-900">{point.aspect}:</span>
-                          <span className="text-gray-700 ml-2">{point.knx}</span>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </div>
+      {/* ABB Free@Home Solutions Section */}
+      <section className="py-20 px-4 bg-gray-50">
+        <div className="container mx-auto max-w-6xl">
+          <motion.div
+            initial="visible"
+            whileInView={mounted ? "visible" : "visible"}
+            variants={fadeIn}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-blue-600 mb-4">
+              ABB Free@Home Solutions
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Comprehensive smart home automation solutions for your every need
+            </p>
+          </motion.div>
 
           <motion.div
             initial="visible"
             whileInView={mounted ? "visible" : "visible"}
             variants={fadeIn}
             viewport={{ once: true }}
-            className="mt-12 text-center"
+            className="max-w-3xl mx-auto"
           >
-            <Card className="bg-gradient-to-r from-blue-50 to-cyan-50 border-blue-200">
-              <CardContent className="p-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                  Both Systems Work Locally
-                </h3>
-                <p className="text-lg text-gray-700 mb-6">
-                  Remain reliable even without internet, and deliver a seamless smart living experience.
-                </p>
-                <div className="flex flex-wrap justify-center gap-4">
-                  <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm">
-                    <Lock className="w-5 h-5 text-blue-600" />
-                    <span className="font-semibold text-gray-900">Local Operation</span>
+            <ul className="space-y-4">
+              {[
+                {
+                  title: "Lighting Solution",
+                  description: "Smart lighting control with dimming, scenes, and scheduling"
+                },
+                {
+                  title: "Curtain",
+                  description: "Automated curtain and blind control for comfort and privacy"
+                },
+                {
+                  title: "RGB",
+                  description: "Color-changing RGB lighting for ambiance and mood setting"
+                },
+                {
+                  title: "Music System",
+                  description: "Integrated audio systems with multi-zone control"
+                },
+                {
+                  title: "VDP Integration",
+                  description: "Video door phone integration with smart home automation"
+                }
+              ].map((solution, index) => (
+                <motion.li
+                  key={solution.title}
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: index * 0.05, duration: 0.3 }}
+                  className="flex items-start gap-4 p-4 bg-white rounded-lg border border-gray-200 hover:shadow-md transition-shadow"
+                >
+                  <CheckCircle className="w-6 h-6 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      {solution.title}
+                    </h3>
+                    <p className="text-gray-600">
+                      {solution.description}
+                    </p>
                   </div>
-                  <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm">
-                    <Shield className="w-5 h-5 text-blue-600" />
-                    <span className="font-semibold text-gray-900">Reliable</span>
-                  </div>
-                  <div className="flex items-center gap-2 bg-white px-4 py-2 rounded-lg shadow-sm">
-                    <Wifi className="w-5 h-5 text-blue-600" />
-                    <span className="font-semibold text-gray-900">No Internet Required</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                </motion.li>
+              ))}
+            </ul>
           </motion.div>
         </div>
       </section>

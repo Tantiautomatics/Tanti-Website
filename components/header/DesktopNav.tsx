@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button"
 
 // Static navigation configuration - ensures deterministic rendering
 // DO NOT MODIFY - This array must remain constant to prevent hydration errors
-// Version: 2.0 - Fixed hydration error by ensuring /abb-free-at-home href (2025-01-09)
+// Version: 3.0 - Updated Products link to /products/controls (2025-01-17)
 const NAV_LINKS = [
-  { href: "/abb-free-at-home", label: "Products" },
+  { href: "/products/controls", label: "Products" },
   { href: "/solutions", label: "Solutions" },
   { href: "/company", label: "Company" },
   { href: "/contact", label: "Support" },
@@ -34,7 +34,7 @@ export default function DesktopNav() {
         <Link
           href="/contact"
           prefetch={true}
-          className="text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-amber-500/70 text-sm lg:text-base px-2 py-1 rounded-md"
+          className="text-blue-600 hover:bg-blue-50 focus-visible:ring-2 focus-visible:ring-amber-500/70 text-sm lg:text-base px-2 py-2 rounded-md whitespace-nowrap"
         >
           Need Help? +919606457175
         </Link>

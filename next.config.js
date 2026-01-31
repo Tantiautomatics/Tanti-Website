@@ -24,6 +24,8 @@ const nextConfig = {
   devIndicators: false,
   // Set output file tracing root to fix multiple lockfiles warning
   outputFileTracingRoot: path.join(__dirname),
+  // Enable static export for shared hosting (no Node.js required)
+  output: 'export',
   // Add better error handling and page optimization
   onDemandEntries: {
     maxInactiveAge: 60 * 1000, // Keep pages in memory longer
@@ -32,18 +34,16 @@ const nextConfig = {
   // Optimize production builds
   // Note: swcMinify is deprecated in Next.js 15+ (SWC minification is enabled by default)
   productionBrowserSourceMaps: false,
-  // Add image optimization configuration
+  // Image configuration - MUST be unoptimized for static export (required for shared hosting)
   images: {
+    unoptimized: true, // Required for static export - images work without Next.js server
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    formats: ['image/webp', 'image/avif'],
-    minimumCacheTTL: 31536000, // 1 year
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 31536000,
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    // Enable faster image loading
-    unoptimized: false,
-    // Improve loading performance
     loader: 'default',
     remotePatterns: [
       {
@@ -71,10 +71,10 @@ const nextConfig = {
       '@radix-ui/react-tabs',
       '@radix-ui/react-toast'
     ],
-    // Disable scroll restoration to prevent auto-scrolling on refresh
-    scrollRestoration: false,
     // Enable faster page transitions
     optimizeServerReact: true,
+    // Enable partial prerendering for faster initial load
+    ppr: false, // Keep false for now as it's experimental
   },
   // Enable compression
   compress: true,
@@ -205,17 +205,14 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Accept-CH", value: "DPR, Viewport-Width, Width" },
         ].filter(h => h.value !== undefined),
       },
     ]
   },
   async redirects() {
     return [
-      {
-        source: '/residential',
-        destination: '/abb-free-at-home',
-        permanent: true,
-      },
+      // No redirects - both /residential and /abb-free-at-home are separate pages
     ]
   },
 };

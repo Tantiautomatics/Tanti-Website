@@ -1,11 +1,13 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Roboto } from "next/font/google"
 import { Suspense } from "react"
 import dynamic from "next/dynamic"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import ModernHeader from "@/components/header"
-import ScrollRestorationProvider from "@/app/providers/ScrollRestorationProvider"
+import NativeScrollProvider from "@/app/providers/NativeScrollProvider"
+import ErrorBoundary from "@/components/error-boundary"
+import RootErrorFallback from "@/components/root-error-fallback"
 
 // Lazy load Footer since it's below the fold
 // Note: Footer uses usePathname() which requires Suspense boundary
@@ -14,16 +16,24 @@ const ModernFooter = dynamic(() => import("@/components/footer"), {
   loading: () => <div className="h-32 bg-white" /> // Placeholder height
 })
 
-// Optimize font loading - only load essential weights
+// Optimize font loading - minimal weights for faster loading
 const roboto = Roboto({ 
   subsets: ["latin"], 
-  weight: ["400", "700"], // Removed 500 to reduce font file size
+  weight: ["400"], // Only regular weight - bold can use font-weight: 700
   display: "swap", // Show fallback immediately, swap when font loads
-  preload: true,
+  preload: false, // Disable preload to reduce initial load
   fallback: ['system-ui', 'arial'],
   adjustFontFallback: true,
-  variable: '--font-roboto'
+  variable: '--font-roboto',
 })
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#ffffff",
+}
 
 export const metadata: Metadata = {
   title: "Tanti - Intelligent Building Systems & LMS",
@@ -48,122 +58,94 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Scroll restoration: ScrollRestorationProvider (manual save/restore for client-side nav) */}
         <meta name="theme-color" content="#ffffff" />
         <meta name="msapplication-TileColor" content="#ffffff" />
         <meta name="apple-mobile-web-app-status-bar-style" content="white" />
-        {/* Critical resource hints - optimized for instant loading */}
+        {/* Critical resource hints - optimized for instant loading - moved below for better ordering */}
+        
+        {/* Preload only critical above-the-fold resources */}
+        {/* No preload for logo - avoids "preloaded but not used" warning on static host */}
+        
+        {/* DNS prefetch for external resources */}
+        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+        
+        {/* Preconnect for faster font loading */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         
-        {/* Preload only critical above-the-fold resources */}
-        <link rel="preload" as="image" href="/tanti-automatics-logo.png" fetchPriority="high" />
-        <link rel="preload" as="video" href="/tanti Main background.mp4" type="video/mp4" fetchPriority="high" />
-        
-        {/* Development mode: Clear browser cache to prevent stale JavaScript */}
+        {/* Development mode: Optimized cache clearing - deferred for better performance */}
         {process.env.NODE_ENV === 'development' && (
           <>
             <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
             <meta httpEquiv="Pragma" content="no-cache" />
             <meta httpEquiv="Expires" content="0" />
             <script
+              defer
               dangerouslySetInnerHTML={{
                 __html: `
                   (function() {
-                    // Clear all caches in development to prevent stale JavaScript
-                    if ('caches' in window) {
-                      caches.keys().then(function(names) {
-                        for (let name of names) {
-                          caches.delete(name);
-                        }
-                      });
-                    }
-                    
-                    // Force reload if service worker exists
-                    if ('serviceWorker' in navigator) {
-                      navigator.serviceWorker.getRegistrations().then(function(registrations) {
-                        for(let registration of registrations) {
-                          registration.unregister();
-                        }
-                      });
-                    }
-                    
-                    // Clear sessionStorage and localStorage of old data
-                    try {
-                      const keys = Object.keys(sessionStorage);
-                      keys.forEach(key => {
-                        if (key.includes('residential') || key.includes('scroll:') || key.includes('features')) {
-                          sessionStorage.removeItem(key);
-                        }
-                      });
-                    } catch(e) {}
-                    
-                    // Force reload JavaScript modules on navigation
-                    if (window.location.search.indexOf('_cache_bust=') === -1) {
-                      const url = new URL(window.location.href);
-                      url.searchParams.set('_cache_bust', Date.now().toString());
-                      // Only reload if we're not already in a reload loop
-                      if (!sessionStorage.getItem('cache_bust_reload')) {
-                        sessionStorage.setItem('cache_bust_reload', '1');
-                        setTimeout(() => {
-                          sessionStorage.removeItem('cache_bust_reload');
-                        }, 1000);
+                    // Defer cache clearing to not block initial page load
+                    setTimeout(function() {
+                      // Clear caches in development (non-blocking)
+                      if ('caches' in window) {
+                        caches.keys().then(function(names) {
+                          for (let name of names) {
+                            caches.delete(name);
+                          }
+                        });
                       }
-                    }
+                      
+                      // Unregister service workers (non-blocking)
+                      if ('serviceWorker' in navigator) {
+                        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                          for(let registration of registrations) {
+                            registration.unregister();
+                          }
+                        });
+                      }
+                      
+                      // Clear sessionStorage of old data (non-blocking)
+                      try {
+                        const keys = Object.keys(sessionStorage);
+                        keys.forEach(key => {
+                          if (key.includes('residential') || key.includes('features')) {
+                            sessionStorage.removeItem(key);
+                          }
+                        });
+                      } catch(e) {}
+                    }, 1000); // Wait 1s after page load to not interfere with initial render
                   })();
                 `,
               }}
             />
           </>
         )}
-        {/* Defer non-critical preloads using requestIdleCallback */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                // Prefetch routes and images after critical resources load
-                function prefetchResources() {
-                  const routes = ['/commercial', '/abb-free-at-home', '/solar', '/solutions', '/contact'];
-                  routes.forEach(route => {
-                    const link = document.createElement('link');
-                    link.rel = 'prefetch';
-                    link.href = route;
-                    document.head.appendChild(link);
-                  });
-                  
-                  // Prefetch API data
-                  fetch('/api/tanti-media', { cache: 'force-cache', priority: 'low' }).catch(() => {});
-                }
-                
-                if (document.readyState === 'complete') {
-                  prefetchResources();
-                } else {
-                  window.addEventListener('load', prefetchResources);
-                }
-              })();
-            `,
-          }}
-        />
+        {/* No prefetch - avoids 404s on static hosting when pages are served as .html */}
         {/* Add any other head tags if needed, metadata object handles common ones */}
       </head>
       <body className={`${roboto.variable} ${roboto.className} text-black bg-white`} suppressHydrationWarning>
-        <Suspense fallback={null}>
-          <ScrollRestorationProvider>
+        <ErrorBoundary fallback={<RootErrorFallback />}>
+          <Suspense fallback={null}>
             <ThemeProvider
               attribute="class"
               defaultTheme="light"
               enableSystem={false}
               disableTransitionOnChange
             >
-              <ModernHeader />
-              <main className="bg-white">{children}</main>
-              <Suspense fallback={<div className="h-32 bg-white" />}>
-                <ModernFooter />
-              </Suspense>
+              <NativeScrollProvider>
+                <ModernHeader />
+                <main className="bg-white pt-[60px] min-h-screen">{children}</main>
+                <Suspense fallback={<div className="h-32 bg-white" />}>
+                  <ModernFooter />
+                </Suspense>
+              </NativeScrollProvider>
             </ThemeProvider>
-          </ScrollRestorationProvider>
-        </Suspense>
+          </Suspense>
+        </ErrorBoundary>
       </body>
     </html>
   )

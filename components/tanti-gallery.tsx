@@ -70,38 +70,56 @@ export default function TantiGallery() {
     // Use AbortController for better cancellation
     const controller = new AbortController()
     
-    // Start fetching immediately with prefetch hint
-    fetch("/api/tanti-media", {
-      signal: controller.signal,
-      cache: 'force-cache', // Use cached data when available
-      headers: {
-        'Accept': 'application/json',
-      }
-    })
-      .then(async (r) => {
-        // Safely read body to avoid JSON parse errors on empty/invalid payloads
-        const text = await r.text().catch(() => "")
-        let data: unknown = {}
-        try {
-          data = text ? JSON.parse(text) : {}
-        } catch {
-          data = {}
+    // Use static JSON file for shared hosting compatibility (works without Node.js)
+    // Falls back to API route if available (for Node.js hosting)
+    const loadMedia = async () => {
+      try {
+        // Try static file first (works on shared hosting)
+        const staticResponse = await fetch("/tanti-media.json", {
+          signal: controller.signal,
+          cache: 'force-cache',
+          headers: { 'Accept': 'application/json' }
+        })
+        
+        if (staticResponse.ok) {
+          const data = await staticResponse.json().catch(() => ({}))
+          if (!cancelled && Array.isArray(data?.items)) {
+            setItems(data.items as MediaItem[])
+            setLoading(false)
+            return
+          }
         }
-        return data as any
-      })
-      .then((data) => {
-        if (cancelled) return
-        const list = Array.isArray(data?.items) ? (data.items as MediaItem[]) : []
-        console.log("Tanti Gallery: Loaded", list.length, "items")
-        setItems(list)
-        setLoading(false)
-      })
-      .catch((err) => {
+        
+        // Fallback to API route (for Node.js hosting)
+        const apiResponse = await fetch("/api/tanti-media", {
+          signal: controller.signal,
+          cache: 'force-cache',
+          headers: { 'Accept': 'application/json' }
+        })
+        
+        if (apiResponse.ok) {
+          const data = await apiResponse.json().catch(() => ({}))
+          if (!cancelled && Array.isArray(data?.items)) {
+            setItems(data.items as MediaItem[])
+            setLoading(false)
+            return
+          }
+        }
+        
+        // If both fail, use empty array
+        if (!cancelled) {
+          setItems([])
+          setLoading(false)
+        }
+      } catch (err) {
         if (cancelled) return
         console.error("Tanti Gallery: Error loading media", err)
         setError("Failed to load media")
         setLoading(false)
-      })
+      }
+    }
+    
+    loadMedia()
     return () => {
       cancelled = true
       controller.abort() // Cancel fetch on unmount
@@ -139,10 +157,10 @@ export default function TantiGallery() {
                         width={600}
                         height={400}
                         className="w-full h-auto object-cover"
-                        priority={index < 5}
-                        loading={index < 5 ? undefined : index < 10 ? "eager" : "lazy"}
-                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                        quality={85}
+                        priority={index < 1}
+                        loading={index < 1 ? undefined : "lazy"}
+                        sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 240px"
+                        quality={72}
                       />
                     </figure>
                   ))}
