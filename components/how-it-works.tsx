@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, memo } from "react";
+import { useState, useEffect, useMemo, memo, useRef } from "react";
 // Tree-shake Framer Motion - only import what we use
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -146,6 +146,23 @@ function ImageCard({
 }) {
   return (
     <motion.div
+      onMouseMove={(e) => {
+        const el = e.currentTarget;
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = x * 10; // left / right
+        const rotateX = -y * 10; // up / down
+        el.style.setProperty("--tilt-x", `${rotateX}deg`);
+        el.style.setProperty("--tilt-y", `${rotateY}deg`);
+        el.style.setProperty("--tilt-scale", "1.03");
+      }}
+      onMouseLeave={(e) => {
+        const el = e.currentTarget;
+        el.style.setProperty("--tilt-x", "0deg");
+        el.style.setProperty("--tilt-y", "0deg");
+        el.style.setProperty("--tilt-scale", "1");
+      }}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "200px" }}
@@ -154,7 +171,7 @@ function ImageCard({
         ease: "easeOut",
         delay: index * 0.1
       }}
-      className="relative h-64 sm:h-80 md:h-96 overflow-hidden"
+      className="relative h-64 sm:h-80 md:h-96 overflow-hidden rounded-3xl card-tilt shadow-[0_18px_45px_rgba(15,23,42,0.18)] bg-white/70 backdrop-blur-xl"
     >
       <ImageWithFallback
         src={step.image}
@@ -221,6 +238,8 @@ function TextBlock({
 }
 
 function HowItWorks() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   // Static steps configuration with pre-computed href values to prevent hydration errors
   const steps = [
     {
@@ -268,7 +287,34 @@ function HowItWorks() {
   // Removed carousel functionality - now using ABB-style static layout
 
   return (
-    <section id="cards-section" className="py-16 sm:py-20 md:py-24 relative overflow-hidden bg-white">
+    <section
+      id="cards-section"
+      ref={(el) => {
+        sectionRef.current = el;
+      }}
+      onMouseMove={(e) => {
+        const el = sectionRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        el.style.setProperty("--mx", `${x}%`);
+        el.style.setProperty("--my", `${y}%`);
+        el.dataset.spotlight = "on";
+      }}
+      onMouseLeave={() => {
+        const el = sectionRef.current;
+        if (!el) return;
+        el.dataset.spotlight = "off";
+      }}
+      className="py-16 sm:py-20 md:py-24 relative overflow-hidden soft-gradient-bg cursor-spotlight"
+      data-spotlight="off"
+    >
+      {/* Soft animated background blobs to match home styling */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute -top-24 -right-10 h-72 w-72 rounded-full bg-blue-400/25 blur-3xl soft-gradient-orbit" />
+        <div className="absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl soft-gradient-orbit" />
+      </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section title */}
         <motion.div
@@ -281,7 +327,7 @@ function HowItWorks() {
                   }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 bg-clip-text text-transparent">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-slate-900">
             What We Offer
           </h2>
         </motion.div>

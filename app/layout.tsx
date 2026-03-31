@@ -19,7 +19,7 @@ const ModernFooter = dynamic(() => import("@/components/footer"), {
 // Optimize font loading - minimal weights for faster loading
 const roboto = Roboto({ 
   subsets: ["latin"], 
-  weight: ["400"], // Only regular weight - bold can use font-weight: 700
+  weight: ["400", "700"],
   display: "swap", // Show fallback immediately, swap when font loads
   preload: false, // Disable preload to reduce initial load
   fallback: ['system-ui', 'arial'],

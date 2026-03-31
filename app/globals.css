@@ -76,7 +76,7 @@
   body {
     @apply bg-white text-foreground;
     background-color: #FFFFFF !important;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-roboto), system-ui, -apple-system, Segoe UI, Arial, sans-serif;
     overflow-x: hidden;
     min-width: 320px;
   }
@@ -160,6 +160,66 @@
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
+
+@keyframes gradient-orbit {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, 6px, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.soft-gradient-bg {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.18), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.16), transparent 52%),
+    radial-gradient(circle at 0% 100%, rgba(56, 189, 248, 0.16), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(251, 191, 36, 0.18), transparent 55%),
+    linear-gradient(135deg, #f9fafb 0%, #eff6ff 45%, #fdf2ff 75%, #fef3c7 100%);
+}
+
+.soft-gradient-orbit {
+  animation: gradient-orbit 18s ease-in-out infinite alternate;
+}
+
+.cursor-spotlight {
+  --mx: 50%;
+  --my: 35%;
+  position: relative;
+}
+
+.cursor-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    650px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.80) 0%,
+    rgba(255, 255, 255, 0.38) 25%,
+    rgba(255, 255, 255, 0.0) 60%
+  );
+  opacity: 0.9;
+  transition: opacity 250ms ease;
+}
+
+.cursor-spotlight[data-spotlight="off"]::before {
+  opacity: 0.0;
+}
+
+.card-tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --tilt-scale: 1;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(var(--tilt-scale));
+  transform-style: preserve-3d;
+  transition: transform 160ms ease-out;
+}
+
 
 @keyframes pulse-slow {
   0%,

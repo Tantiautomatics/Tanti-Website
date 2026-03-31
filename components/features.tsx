@@ -112,11 +112,14 @@ function ModernFeatures() {
   const contentStyle = { minHeight: "auto" }
 
   return (
-    <section id="features" className="py-2 px-4 sm:py-3 md:py-4 relative" style={{ backgroundColor: '#F5F5F0' }}>
-      {/* Background elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/5 rounded-full blur-[50px]"></div>
-        <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-amber-500/5 rounded-full blur-[50px]"></div>
+    <section
+      id="features"
+      className="py-6 px-4 sm:py-10 md:py-14 relative soft-gradient-bg overflow-hidden"
+    >
+      {/* Soft animated background blobs to mimic reference style */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute -top-24 -right-10 h-64 w-64 rounded-full bg-blue-400/25 blur-3xl soft-gradient-orbit" />
+        <div className="absolute -bottom-24 -left-10 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl soft-gradient-orbit" />
       </div>
 
       <div className="container mx-auto relative z-10">
@@ -125,10 +128,12 @@ function ModernFeatures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-0 sm:mb-1"
+          className="text-center mb-6 sm:mb-8"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-[#06b6d4]">Our Solutions</h2>
-          <p className="text-sm sm:text-base md:text-lg text-black/70 max-w-2xl mx-auto mb-8">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 text-slate-900">
+            Our Solutions
+          </h2>
+          <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl mx-auto mb-6">
             Comprehensive automation solutions for residential, commercial, and security needs
           </p>
         </motion.div>
@@ -145,14 +150,14 @@ function ModernFeatures() {
                 initial={mounted ? { opacity: 0, x: -50, y: 10 } : { opacity: 1, x: 0, y: 0 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true, margin: "100px" }}
-                transition={{ 
-                  duration: 0.3, 
+                transition={{
+                  duration: 0.3,
                   delay: idx * 0.05,
                   ease: "easeOut"
                 }}
                 className="group relative"
               >
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-sm opacity-40 group-hover:opacity-60 transition-opacity"></div>
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-sky-400/70 via-cyan-300/60 to-emerald-300/70 rounded-3xl opacity-50 blur-md group-hover:opacity-80 transition-opacity duration-500" />
                 <div
                   onClick={(e) => {
                     e.preventDefault();
@@ -177,7 +182,7 @@ function ModernFeatures() {
                       router.push(path);
                     }
                   }}
-                  className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-lg cursor-pointer block"
+                  className="relative rounded-3xl overflow-hidden bg-white/75 backdrop-blur-xl shadow-[0_18px_45px_rgba(15,23,42,0.18)] cursor-pointer block transform transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_24px_70px_rgba(15,23,42,0.25)]"
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -209,14 +214,14 @@ function ModernFeatures() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       quality={72}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                       <h3 className="text-2xl sm:text-3xl font-bold text-white drop-shadow">{feature.title}</h3>
                       <p className="mt-1 text-white/90 max-w-xl hidden sm:block">{feature.description}</p>
-                      <div 
-                        className="mt-4 inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 shadow-md group-hover:shadow-xl transition-all pointer-events-none"
+                      <div
+                        className="mt-4 inline-flex items-center justify-center rounded-full bg-white/95 text-sky-700 px-6 py-2.5 shadow-md group-hover:shadow-xl transition-all pointer-events-none"
                       >
-                        Discover More
+                        Discover more
                       </div>
                     </div>
                   </div>
@@ -236,14 +241,14 @@ function ModernFeatures() {
                 initial={mounted ? { opacity: 0, x: 50, y: 10 } : { opacity: 1, x: 0, y: 0 }}
                 whileInView={{ opacity: 1, x: 0, y: 0 }}
                 viewport={{ once: true, margin: "100px" }}
-                transition={{ 
-                  duration: 0.3, 
+                transition={{
+                  duration: 0.3,
                   delay: idx * 0.05,
                   ease: "easeOut"
                 }}
                 className="group relative"
               >
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl blur-sm opacity-40 group-hover:opacity-60 transition-opacity"></div>
+                <div className="absolute -inset-[1px] bg-gradient-to-r from-sky-400/70 via-cyan-300/60 to-emerald-300/70 rounded-3xl opacity-50 blur-md group-hover:opacity-80 transition-opacity duration-500" />
                 <div
                   onClick={(e) => {
                     e.preventDefault();
@@ -268,7 +273,7 @@ function ModernFeatures() {
                       router.push(path);
                     }
                   }}
-                  className="relative rounded-2xl overflow-hidden border border-gray-200 bg-white shadow-lg cursor-pointer block"
+                  className="relative rounded-3xl overflow-hidden bg-white/75 backdrop-blur-xl shadow-[0_18px_45px_rgba(15,23,42,0.18)] cursor-pointer block transform transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_24px_70px_rgba(15,23,42,0.25)]"
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -300,14 +305,14 @@ function ModernFeatures() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       quality={72}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                       <h3 className="text-2xl sm:text-3xl font-bold text-white drop-shadow">{feature.title}</h3>
                       <p className="mt-1 text-white/90 max-w-xl hidden sm:block">{feature.description}</p>
-                      <div 
-                        className="mt-4 inline-flex items-center justify-center rounded-lg bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 shadow-md group-hover:shadow-xl transition-all pointer-events-none"
+                      <div
+                        className="mt-4 inline-flex items-center justify-center rounded-full bg-white/95 text-sky-700 px-6 py-2.5 shadow-md group-hover:shadow-xl transition-all pointer-events-none"
                       >
-                        Discover More
+                        Discover more
                       </div>
                     </div>
                   </div>

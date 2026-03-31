@@ -244,8 +244,13 @@ export default function CommercialPage() {
       </section>
 
       {/* LMS Section */}
-      <section className="pt-12 pb-20 px-4 bg-gray-50">
-        <div className="container mx-auto max-w-6xl">
+      <section className="relative pt-16 pb-24 px-4 soft-gradient-bg overflow-hidden">
+        {/* Soft animated background similar to home solutions cards */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <div className="absolute -top-24 -right-10 h-72 w-72 rounded-full bg-blue-400/25 blur-3xl soft-gradient-orbit" />
+          <div className="absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-cyan-400/20 blur-3xl soft-gradient-orbit" />
+        </div>
+        <div className="container mx-auto max-w-6xl relative z-10">
           <motion.div
             variants={cardVariants}
             initial="hidden"
@@ -297,7 +302,7 @@ export default function CommercialPage() {
           </motion.div>
 
           <div className="overflow-x-auto pb-4 -mx-4 px-4 commercial-scrollbar">
-            <div className="flex gap-6 min-w-max pl-4 pr-16">
+            <div className="flex gap-8 min-w-max pl-4 pr-16">
               {lmsSolutions.map((solution, index) => (
                 <motion.div
                   key={solution.title}
@@ -306,11 +311,12 @@ export default function CommercialPage() {
                   whileInView="visible"
                   viewport={{ once: false, margin: "-100px" }}
                   transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.03 }}
-                  className="cursor-pointer flex-shrink-0"
-                  style={{ width: '400px' }}
+                  className="group relative flex-shrink-0"
+                  style={{ width: "420px" }}
                 >
-                  <Card className="h-full shadow-lg bg-white overflow-hidden group relative w-full">
+                  {/* Outer glow matching homepage cards */}
+                  <div className="absolute -inset-[1px] bg-gradient-to-r from-sky-400/70 via-cyan-300/60 to-emerald-300/70 rounded-3xl opacity-50 blur-md group-hover:opacity-80 transition-opacity duration-500" />
+                  <Card className="relative h-full w-full overflow-hidden rounded-3xl bg-white/80 backdrop-blur-xl shadow-[0_18px_45px_rgba(15,23,42,0.18)] transform transition-all duration-500 group-hover:-translate-y-3 group-hover:shadow-[0_24px_70px_rgba(15,23,42,0.25)] cursor-pointer">
                   {solution.image ? (
                     <>
                       <div className="aspect-[4/3] bg-gray-100 overflow-hidden relative h-96 mx-auto w-full">
